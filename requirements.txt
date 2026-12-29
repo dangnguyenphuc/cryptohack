@@ -2,3 +2,4 @@ pillow
 pycryptodome
 requests
 sympy
+cypari
