@@ -22,6 +22,12 @@ class Remote:
             if "{" in line:
                 return json.loads(line[line.index("{"):])
         raise EOFError("connection closed by server")
+    
+    def recv_raw(self):
+        s = ""
+        while line := self.file.readline().decode():
+            s += line
+        return s
 
     def send(self, message):
         self.file.write(json.dumps(message).encode() + b"\n")
