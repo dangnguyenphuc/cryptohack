@@ -1,3 +1,19 @@
+'''
+INTUITION for this challenge is we actually can based on the method of the curveball CVE which is:
+set d = 1 and G = Q :)
+
+but the server already check for the case d = 1 
+-> so we'd need a lil trick here
+
+it just check for d == 1 but not multiples of d
+-> so we can do some' like: d = 2 and G = Q/2 -> [d]G = Q :)
+
+but look that ours previous challenge: smooth criminal
+it mentioned "the order" - n -> meaning that for any point A on the curve, we have:
+[n]A = 0 -> [n+1]A = A
+-> so that why we dont use d = n+1 and G = Q ?
+'''
+
 from utils.remote import Remote
 from fastecdsa.curve import P256
 
